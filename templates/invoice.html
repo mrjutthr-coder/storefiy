@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Invoice</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            padding:40px;
+        }
+
+        .bill{
+            border:2px solid black;
+            padding:30px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:black;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="bill">
+
+    <h1>STORE INVOICE</h1>
+
+    <hr>
+
+    <p>
+        <strong>Product:</strong>
+        {{ sale.product_name }}
+    </p>
+
+    <p>
+        <strong>Price:</strong>
+        {{ sale.price }}
+    </p>
+
+    <p>
+        <strong>Quantity:</strong>
+        {{ sale.quantity }}
+    </p>
+
+    <p>
+        <strong>Total:</strong>
+        {{ sale.total }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ sale.date }}
+    </p>
+
+    <br>
+
+    <button onclick="window.print()">
+
+        Print Invoice
+
+    </button>
+
+</div>
+
+</body>
+
+</html>

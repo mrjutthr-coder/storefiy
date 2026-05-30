@@ -1,0 +1,171 @@
+<!-- dashboard.html -->
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h2>Total Products</h2>
+        <p>{{ total_products }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Total Customers</h2>
+        <p>{{ total_customers }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Monthly Cash Sale</h2>
+        <p>Rs {{ total_sale }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Total Credit Sale</h2>
+        <p>Rs {{ total_credit }}</p>
+    </div>
+
+</div>
+
+<a href="/download-report">
+
+    <button>
+
+        Download PDF Report
+
+    </button>
+
+</a>
+
+
+<br>
+
+
+<h2>Recent Cash Sales</h2>
+
+<input
+    type="text"
+    id="cashSearch"
+    placeholder="Search Cash Sale..."
+>
+
+
+<table id="cashTable">
+
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Date</th>
+    </tr>
+
+    {% for sale in cash_sales %}
+    <tr>
+        <td>{{ sale.product_name }}</td>
+        <td>{{ sale.price }}</td>
+        <td>{{ sale.quantity }}</td>
+        <td>{{ sale.total }}</td>
+        <td>{{ sale.date }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+
+<br><br>
+
+
+<h2>Recent Credit Sales</h2>
+
+<input
+    type="text"
+    id="creditSearch"
+    placeholder="Search Credit Sale..."
+>
+
+
+<table id="creditTable">
+
+    <tr>
+        <th>Customer</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Date</th>
+    </tr>
+
+    {% for lend in lend_sales %}
+    <tr>
+        <td>{{ lend.customer_name }}</td>
+        <td>{{ lend.product_name }}</td>
+        <td>{{ lend.quantity }}</td>
+        <td>{{ lend.total }}</td>
+        <td>{{ lend.date }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+
+<script>
+
+
+// CASH SALE SEARCH
+
+const cashSearch = document.getElementById('cashSearch');
+
+cashSearch.addEventListener('keyup', function(){
+
+    let filter = cashSearch.value.toLowerCase();
+
+    let rows = document.querySelectorAll('#cashTable tr');
+
+    rows.forEach((row, index) => {
+
+        if(index === 0) return;
+
+        row.style.display = row.innerText.toLowerCase().includes(filter)
+
+        ? ''
+
+        : 'none';
+
+    });
+
+});
+
+
+
+
+// CREDIT SALE SEARCH
+
+const creditSearch = document.getElementById('creditSearch');
+
+creditSearch.addEventListener('keyup', function(){
+
+    let filter = creditSearch.value.toLowerCase();
+
+    let rows = document.querySelectorAll('#creditTable tr');
+
+    rows.forEach((row, index) => {
+
+        if(index === 0) return;
+
+        row.style.display = row.innerText.toLowerCase().includes(filter)
+
+        ? ''
+
+        : 'none';
+
+    });
+
+});
+
+
+</script>
+
+{% endblock %}

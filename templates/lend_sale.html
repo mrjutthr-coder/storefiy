@@ -1,0 +1,181 @@
+<!-- lend_sale.html -->
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h1>Lend / Credit Sale</h1>
+
+<form method="POST">
+
+
+    <!-- CUSTOMER CODE -->
+
+    <label>Customer Code</label>
+
+    <input 
+        list="customerCodes"
+        name="customer_code"
+        placeholder="Enter Customer Code"
+        required
+    >
+
+    <datalist id="customerCodes">
+
+        {% for c in customers %}
+
+        <option value="{{ c.customer_code }}">
+
+        {% endfor %}
+
+    </datalist>
+
+
+
+    <!-- DEPARTMENT -->
+
+    <label>Department Name</label>
+
+    <input
+        type="text"
+        name="department"
+        placeholder="Department Name"
+        required
+    >
+
+
+
+    <!-- PRODUCT SEARCH -->
+
+    <label>Product Name</label>
+
+    <input 
+        list="products"
+        name="product_name"
+        placeholder="Search Product"
+        required
+    >
+
+    <datalist id="products">
+
+        {% for p in products %}
+
+        <option value="{{ p.name }}">
+
+        {% endfor %}
+
+    </datalist>
+
+
+
+    <!-- QUANTITY -->
+
+    <label>Quantity</label>
+
+    <input 
+        type="number"
+        name="quantity"
+        placeholder="Enter Quantity"
+        required
+    >
+
+
+    <button type="submit">
+
+        Add Credit Bill
+
+    </button>
+
+</form>
+
+
+<br><br>
+
+
+<h2>Credit Sale Records</h2>
+
+
+<input
+    type="text"
+    id="creditSearch"
+    placeholder="Search Credit Record..."
+>
+
+
+<table id="creditTable">
+
+    <tr>
+
+        <th>Customer Name</th>
+
+        <th>Customer Code</th>
+
+        <th>Department</th>
+
+        <th>Product</th>
+
+        <th>Quantity</th>
+
+        <th>Total</th>
+
+        <th>Date & Time</th>
+
+    </tr>
+
+
+    {% for lend in lends %}
+
+    <tr>
+
+        <td>{{ lend.customer_name }}</td>
+
+        <td>{{ lend.customer_code }}</td>
+
+        <td>{{ lend.department }}</td>
+
+        <td>{{ lend.product_name }}</td>
+
+        <td>{{ lend.quantity }}</td>
+
+        <td>{{ lend.total }}</td>
+
+        <td>{{ lend.date }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+
+<script>
+
+
+const creditSearch = document.getElementById('creditSearch');
+
+creditSearch.addEventListener('keyup', function(){
+
+    let filter = creditSearch.value.toLowerCase();
+
+    let rows = document.querySelectorAll('#creditTable tr');
+
+    rows.forEach((row, index) => {
+
+        if(index === 0) return;
+
+        row.style.display =
+        row.innerText.toLowerCase().includes(filter)
+
+        ? ''
+
+        : 'none';
+
+    });
+
+});
+
+
+</script>
+
+{% endblock %}

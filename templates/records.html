@@ -1,0 +1,133 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h1>All Records</h1>
+
+<!-- CASH SALES -->
+
+<h2>Cash Sales</h2>
+
+<table>
+
+    <tr>
+
+        <th>Product</th>
+
+        <th>Price</th>
+
+        <th>Quantity</th>
+
+        <th>Total</th>
+
+        <th>Date</th>
+
+        <th>Invoice</th>
+
+        <th>Delete</th>
+
+    </tr>
+
+    {% for sale in cash_sales %}
+
+    <tr>
+
+        <td>{{ sale.product_name }}</td>
+
+        <td>{{ sale.price }}</td>
+
+        <td>{{ sale.quantity }}</td>
+
+        <td>{{ sale.total }}</td>
+
+        <td>{{ sale.date }}</td>
+
+        <td>
+
+            <a href="/invoice/{{ sale.id }}">
+
+                Print
+
+            </a>
+
+        </td>
+
+        <td>
+
+            <a href="/delete-cash-sale/{{ sale.id }}">
+
+                Delete
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br><br>
+
+<!-- CREDIT SALES -->
+
+<h2>Credit Sales</h2>
+
+<table>
+
+    <tr>
+
+        <th>Customer</th>
+
+        <th>Code</th>
+
+        <th>Department</th>
+
+        <th>Product</th>
+
+        <th>Quantity</th>
+
+        <th>Total</th>
+
+        <th>Date</th>
+
+        <th>Delete</th>
+
+    </tr>
+
+    {% for lend in lend_sales %}
+
+    <tr>
+
+        <td>{{ lend.customer_name }}</td>
+
+        <td>{{ lend.customer_code }}</td>
+
+        <td>{{ lend.department }}</td>
+
+        <td>{{ lend.product_name }}</td>
+
+        <td>{{ lend.quantity }}</td>
+
+        <td>{{ lend.total }}</td>
+
+        <td>{{ lend.date }}</td>
+
+        <td>
+
+            <a href="/delete-lend-sale/{{ lend.id }}">
+
+                Delete
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

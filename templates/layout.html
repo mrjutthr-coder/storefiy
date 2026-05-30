@@ -1,0 +1,62 @@
+<!-- layout.html -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Store Management System</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+        
+    >
+    
+
+</head>
+
+
+<body>
+
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            STORE SYSTEM
+
+        </div>
+
+        <a href="/">Dashboard</a>
+
+        <a href="/purchase">Purchase</a>
+
+        <a href="/cash-sale">Cash Sale</a>
+
+        <a href="/lend-sale">Lend Sale</a>
+
+        <a href="/customers">Customers</a>
+
+        <a href="/records">Records</a>
+
+        <a href="/sales-chart">Analytics</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+</body>
+
+</html>

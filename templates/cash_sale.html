@@ -1,0 +1,227 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h1>Cash Sale</h1>
+
+<!-- =======================================================
+     CASH SALE FORM
+======================================================= -->
+
+<form method="POST">
+
+    <!-- PRODUCT SEARCH -->
+
+    <label>Product Name / Barcode</label>
+
+    <input
+        type="text"
+        name="product_name"
+        id="product_name"
+        list="products"
+        placeholder="Search product or scan barcode..."
+        required
+    >
+
+    <datalist id="products">
+
+        {% for product in products %}
+
+        <option value="{{ product.name }}">
+
+        {% endfor %}
+
+    </datalist>
+
+
+    <!-- BARCODE SCANNER -->
+
+    <div style="margin-top:20px;">
+
+        <button
+            type="button"
+            onclick="startScanner()"
+        >
+
+            Scan Barcode
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <div
+        id="reader"
+        style="
+            width:300px;
+            border-radius:20px;
+            overflow:hidden;
+        "
+    ></div>
+
+
+    <!-- QUANTITY -->
+
+    <label style="margin-top:20px;display:block;">
+
+        Quantity
+
+    </label>
+
+    <input
+        type="number"
+        name="quantity"
+        placeholder="Enter quantity"
+        required
+    >
+
+
+    <!-- SUBMIT -->
+
+    <button type="submit">
+
+        Complete Sale
+
+    </button>
+
+</form>
+
+
+<!-- =======================================================
+     SALES TABLE
+======================================================= -->
+
+<h2>Cash Sale Records</h2>
+
+<input
+    type="text"
+    id="cashSearch"
+    placeholder="Search sales..."
+>
+
+
+<table id="cashTable">
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Product</th>
+
+        <th>Price</th>
+
+        <th>Quantity</th>
+
+        <th>Total</th>
+
+        <th>Date & Time</th>
+
+        <th>Invoice</th>
+
+    </tr>
+
+    {% for sale in sales %}
+
+    <tr>
+
+        <td>{{ sale.id }}</td>
+
+        <td>{{ sale.product_name }}</td>
+
+        <td>{{ sale.price }}</td>
+
+        <td>{{ sale.quantity }}</td>
+
+        <td>{{ sale.total }}</td>
+
+        <td>{{ sale.date }}</td>
+
+        <td>
+
+            <a href="/invoice/{{ sale.id }}">
+
+                Print
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<!-- =======================================================
+     BARCODE SCANNER SCRIPT
+======================================================= -->
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+
+function startScanner() {
+
+    function onScanSuccess(decodedText) {
+
+        document.getElementById('product_name').value = decodedText;
+
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+
+        "reader",
+
+        {
+            fps: 10,
+            qrbox: 250
+        }
+
+    );
+
+    html5QrcodeScanner.render(onScanSuccess);
+
+}
+
+</script>
+
+
+<!-- =======================================================
+     SMART SEARCH SYSTEM
+======================================================= -->
+
+<script>
+
+document.getElementById('cashSearch').addEventListener(
+
+    'keyup',
+
+    function() {
+
+        let value = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll('#cashTable tr');
+
+        rows.forEach((row, index) => {
+
+            if(index === 0) return;
+
+            let text = row.innerText.toLowerCase();
+
+            row.style.display = text.includes(value)
+
+                ? ''
+
+                : 'none';
+
+        });
+
+    }
+
+);
+
+</script>
+
+{% endblock %}

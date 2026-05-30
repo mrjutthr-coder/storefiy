@@ -1,0 +1,96 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h1>Customer Full Receipt</h1>
+
+<div class="card">
+
+    <h2>{{ customer.name }}</h2>
+
+    <p>
+        <strong>Father Name:</strong>
+        {{ customer.father_name }}
+    </p>
+
+    <p>
+        <strong>Customer Code:</strong>
+        {{ customer.customer_code }}
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        {{ customer.department }}
+    </p>
+
+    <p>
+        <strong>Total Bill:</strong>
+        Rs {{ total_bill }}
+    </p>
+
+</div>
+
+<br>
+
+<input
+    type="text"
+    id="billSearch"
+    placeholder="Search Product..."
+>
+
+<table id="billTable">
+
+    <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Date & Time</th>
+    </tr>
+
+    {% for bill in bills %}
+
+    <tr>
+
+        <td>{{ bill.product_name }}</td>
+
+        <td>{{ bill.quantity }}</td>
+
+        <td>{{ bill.total }}</td>
+
+        <td>{{ bill.date }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<script>
+
+const billSearch = document.getElementById('billSearch');
+
+billSearch.addEventListener('keyup', function(){
+
+    let filter = billSearch.value.toLowerCase();
+
+    let rows = document.querySelectorAll('#billTable tr');
+
+    rows.forEach((row, index) => {
+
+        if(index === 0) return;
+
+        row.style.display =
+        row.innerText.toLowerCase().includes(filter)
+
+        ? ''
+
+        : 'none';
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,152 @@
+<!-- customers.html -->
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h1>Customer Registration</h1>
+
+<form method="POST">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Customer Name"
+        required
+    >
+
+    <input
+        type="text"
+        name="father_name"
+        placeholder="Father Name"
+        required
+    >
+
+    <input
+        type="text"
+        name="customer_code"
+        placeholder="Customer Code"
+        required
+    >
+
+    <input
+        type="text"
+        name="department"
+        placeholder="Department Name"
+        required
+    >
+
+    <input
+        type="text"
+        name="phone"
+        placeholder="Phone Number"
+    >
+
+    <input
+        type="text"
+        name="address"
+        placeholder="Address"
+    >
+
+    <button type="submit">
+        Register Customer
+    </button>
+
+</form>
+
+
+<br>
+
+
+<input
+    type="text"
+    id="customerSearch"
+    placeholder="Search Customer..."
+>
+
+
+<table id="customerTable">
+
+    <tr>
+
+        <th>Name</th>
+
+        <th>Father Name</th>
+
+        <th>Customer Code</th>
+
+        <th>Department</th>
+
+        <th>Phone</th>
+
+        <th>Address</th>
+
+        <th>Total Bill</th>
+
+    </tr>
+
+
+    {% for c in customers %}
+
+    <tr>
+
+        <td>{{ c.name }}</td>
+
+        <td>{{ c.father_name }}</td>
+
+        <td>{{ c.customer_code }}</td>
+
+        <td>{{ c.department }}</td>
+
+        <td>{{ c.phone }}</td>
+
+        <td>{{ c.address }}</td>
+
+        <td>
+
+            <a href="/customer-bill/{{ c.customer_code }}">
+
+                View Bill
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+
+<script>
+
+
+const customerSearch = document.getElementById('customerSearch');
+
+customerSearch.addEventListener('keyup', function(){
+
+    let filter = customerSearch.value.toLowerCase();
+
+    let rows = document.querySelectorAll('#customerTable tr');
+
+    rows.forEach((row, index) => {
+
+        if(index === 0) return;
+
+        row.style.display =
+        row.innerText.toLowerCase().includes(filter)
+
+        ? ''
+
+        : 'none';
+
+    });
+
+});
+
+
+</script>
+
+{% endblock %}
